@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rebuilding onboarding for a fintech app — Your Name</title>
-  <meta name="description" content="Cut drop-off in half by turning a 12-step signup into a guided, 4-minute flow.">
-  <meta property="og:title" content="Rebuilding onboarding for a fintech app">
-  <meta property="og:description" content="Cut drop-off in half by turning a 12-step signup into a guided, 4-minute flow.">
+  <title>Bringing FloProtect subscribers into Moen Flo — Your Name</title>
+  <meta name="description" content="Moving FloProtect subscription management out of a separate user portal and into the Moen Flo app.">
+  <meta property="og:title" content="Bringing FloProtect subscribers into Moen Flo">
+  <meta property="og:description" content="Moving FloProtect subscription management out of a separate user portal and into the Moen Flo app.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,9 +18,8 @@
 
   <!--
     CASE STUDY TEMPLATE
-    The grey text in each section explains what to write there. Replace it with your own.
     Images: replace a <div class="placeholder">…</div> with
-      <img src="../assets/images/your-image.jpg" alt="What the image shows">
+      <img src="../assets/images/floprotect/your-image.jpg" alt="What the image shows">
   -->
 
   <main id="main" class="cs-main container">
@@ -30,14 +29,17 @@
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="../index.html#work"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10H5M9 6l-4 4 4 4"/></svg>Work</a>
           <span class="sep" aria-hidden="true">/</span>
-          <span aria-current="page">Rebuilding onboarding for a fintech app</span>
+          <span aria-current="page">Bringing FloProtect subscribers into Moen Flo</span>
         </nav>
         <nav class="toc" aria-label="Sections">
           <ol>
+            <li><a href="#overview">Overview</a></li>
             <li><a href="#problem">Problem</a></li>
             <li><a href="#research">Research</a></li>
-            <li><a href="#decisions">Key decisions</a></li>
-            <li><a href="#outcome">Outcome</a></li>
+            <li><a href="#plan">The plan</a></li>
+            <li><a href="#explorations">Explorations</a></li>
+            <li><a href="#entry-point">The entry point</a></li>
+            <li><a href="#shipped">What was shipped</a></li>
             <li><a href="#reflection">Reflection</a></li>
           </ol>
         </nav>
@@ -45,80 +47,136 @@
     </aside>
 
     <!-- Cover image: same width as the other images. To use your own, replace the inner
-         <div class="mock">…</div> (16:9) with <img src="../assets/images/cover.jpg" alt="Describe it"> -->
+         <div class="mock">…</div> (16:9) with <img src="../assets/images/floprotect/cover.jpg" alt="Describe it"> -->
     <div class="thumb cover cs-wide thumb--1"><div class="mock"><i></i><i></i><i></i><i></i></div></div>
     <section class="cs-hero">
       <div class="cs-text">
-        <p class="eyebrow">Company Name · Mobile · 2026</p>
-        <h1 class="display">Rebuilding onboarding for a fintech app</h1>
-        <p class="lead">Cut drop-off in half by turning a 12-step signup into a guided, 4-minute flow.</p>
+        <p class="eyebrow">Moen · Mobile app · 2026</p>
+        <h1 class="display">Bringing FloProtect subscribers into Moen Flo</h1>
       </div>
     </section>
 
       <dl class="meta cs-text">
-        <div><dt>Role</dt><dd>Product Designer</dd></div>
-        <div><dt>Team</dt><dd>1 PM, 4 engineers</dd></div>
-        <div><dt>Timeline</dt><dd>4 months, shipped 2026</dd></div>
-        <div><dt>Tools</dt><dd>Figma, Maze, Amplitude</dd></div>
+        <div><dt>Role</dt><dd>Lead Product Designer</dd></div>
+        <div><dt>Timeline</dt><dd>July – August 2026</dd></div>
+        <div><dt>Team</dt><dd>2 Developers<br>1 Product Manager</dd></div>
+        <div><dt>Scope</dt><dd>Product Design<br>Product Strategy</dd></div>
       </dl>
 
-      <!-- Lead with results. Recruiters often read only this part. -->
-      <div class="stats cs-text reveal">
-        <div class="stat"><b>−48%</b><span>Drop-off during signup (replace with your result)</span></div>
-        <div class="stat"><b>4 min</b><span>Median time to complete, down from 11</span></div>
-        <div class="stat"><b>+22%</b><span>Users active after 30 days</span></div>
+      <!-- Outcome: lead with results. Recruiters often read only this part. -->
+      <div class="stats stats--2 cs-text reveal">
+        <div class="stat"><b>Metric</b><span>Replace with your first result</span></div>
+        <div class="stat"><b>Metric</b><span>Replace with your second result</span></div>
       </div>
 
       <div class="cs-layout">
         <article class="prose">
+          <section id="overview">
+            <h2><small>01 · Overview</small>What is FloProtect?</h2>
+            <p>FloProtect Plan is an additional layer of protection for Moen Flo Shutoff users. For $5 per month, those with this optional protection plan gain access to a five-year extended warranty and a water damage deductible guarantee.</p>
+            <figure>
+              <img src="../assets/images/floprotect/overview.jpg" alt="FloProtect marketing page: “Protect your home from the unexpected with FloProtect”, $5 per month">
+            </figure>
+          </section>
+
           <section id="problem">
-            <h2><small>01 · Problem</small>What was broken, and for whom?</h2>
-            <p>Describe the problem in 2–3 sentences: who was affected, what it cost them or the business, and why it mattered now. Use one concrete number if you have it.</p>
-            <p>Then state your role plainly: what you owned, who you worked with, and any constraints (deadline, legacy tech, regulation).</p>
+            <h2><small>02 · Problem</small>Subscription access was not visible in the Moen Flo app...</h2>
+            <p>Users needed to navigate to an external user portal to get access to the FloProtect subscription (under ANOTHER account login!) offered for Moen Flo devices (used to be Flo by Moen).</p>
+            <p><strong>This feature was a priority to retain revenue coming in from existing and potentially new subscriptions.</strong></p>
+            <figure>
+              <div class="placeholder">Image: the old user portal<br>16:8</div>
+            </figure>
+
+            <h3>...but there were restrictions with in-app management.</h3>
+            <p>Apple and Android have different regulations and rules for conducting end-to-end in-app subscription management - which is why Moen Flo avoided this in the first place. Although Android was more flexible, Apple charges a 30% commission fee, which meant a dip into raw revenue from FloProtect subscription purchases.</p>
           </section>
 
           <section id="research">
-            <h2><small>02 · Research</small>What we learned</h2>
-            <p>Summarise how you built understanding: interviews, data, audits, support tickets. Focus on the two or three insights that shaped the work, not every method you used.</p>
+            <h2><small>03 · Research</small>I researched the limitations of subscription management on iOS and Android...</h2>
+            <figure>
+              <img src="../assets/images/floprotect/research.png" alt="Competitive analysis board comparing subscription screens in Spotify, YouTube, NYT, Claude, ChatGPT, Lyft, Vocabulary and Netflix">
+            </figure>
+
+            <h3>...and found 3 key limitations</h3>
+            <p>Apple and Android have different regulations and rules for conducting end-to-end subscription management in-app. This comes with fees which means looking into legal constraints and identifying the features that could actually be shown in the app to users.</p>
+            <figure>
+              <div class="placeholder">Image: the 3 key limitations<br>16:8</div>
+            </figure>
+          </section>
+
+          <section id="plan">
+            <h2><small>04 · The plan</small>How did we approach this implementation?</h2>
+            <p>Because this was an end-to-end experience being migrated from the Flo by Moen user portal, we approached this from a total of 5 phases of implementation to work with the constraints of development.</p>
             <ul>
-              <li><strong>Insight one.</strong> What you found and the evidence behind it.</li>
-              <li><strong>Insight two.</strong> A surprise that changed your direction.</li>
-              <li><strong>Insight three.</strong> A constraint the solution had to respect.</li>
+              <li><strong>P1.</strong> Ability for subscribers to view FloProtect</li>
+              <li><strong>P2.</strong> Ability for non-subscribers to activate FloProtect</li>
+              <li><strong>P3.</strong> Ability for subscribers to change payment method via Stripe</li>
+              <li><strong>P4.</strong> Ability for previous subscribers to reactivate their subscription</li>
+              <li><strong>P5.</strong> Ability to cancel or downgrade subscription</li>
             </ul>
-            <blockquote>“A short, real quote from a user that captures the problem.”</blockquote>
+          </section>
+
+          <section id="explorations">
+            <h2><small>05 · Explorations</small>Exploration 1: In-app subscription management</h2>
+            <p>Users needed to navigate to an external URL to get access to the FloProtect subscription (under another account login) offered for Moen Flo devices. This feature was a priority to retain revenue coming in from existing and potentially new subscriptions.</p>
             <figure>
-              <div class="placeholder">Image: research synthesis, journey map or key data<br>16:10</div>
-              <figcaption>Caption that says what to notice in the image.</figcaption>
+              <div class="placeholder">Image: exploration 1<br>16:8</div>
+            </figure>
+            <blockquote>...but there are restrictions with in-app subscription management.</blockquote>
+
+            <h3>Exploration 2: Continued use of user portal</h3>
+            <p>Users needed to navigate to an external URL to get access to the FloProtect subscription (under another account login) offered for Moen Flo devices. This feature was a priority to retain revenue coming in from existing and potentially new subscriptions.</p>
+            <figure>
+              <div class="placeholder">Image: exploration 2<br>16:8</div>
+            </figure>
+            <blockquote>...but this required users to remember an additional login.</blockquote>
+
+            <h3>Exploration 3: Stripe Integration</h3>
+            <p>Users needed to navigate to an external URL to get access to the FloProtect subscription (under another account login) offered for Moen Flo devices. This feature was a priority to retain revenue coming in from existing and potentially new subscriptions.</p>
+            <figure>
+              <div class="placeholder">Image: exploration 3<br>16:8</div>
+            </figure>
+            <blockquote>This is what I handed off to developers!</blockquote>
+
+            <h3>Solution: Handing off management to an organized platform for revenue purposes and easy in-app access</h3>
+            <p>We needed a way to handle both subscription and payments all in one place so Stripe integration was the best option. Although that meant taking the 2% hit from Apple, in the long-run being able to have metrics and an overview on revenue was easier to manage.</p>
+            <figure>
+              <div class="placeholder">Image: the solution<br>16:8</div>
             </figure>
           </section>
 
-          <section id="decisions">
-            <h2><small>03 · Key decisions</small>How the design came together</h2>
-            <p>Walk through 2–3 decisions that mattered. For each: the options you weighed, what you chose, and why. This is where hiring managers see how you think.</p>
-
-            <h3>Decision one: a short, specific title</h3>
-            <p>Explain the trade-off. Show the before and after, or the explored options next to the final one.</p>
+          <section id="entry-point">
+            <h2><small>06 · The entry point</small>Where can users access their FloProtect subscription now?</h2>
+            <p>Users can now access their subscription directly in the app and see their status. Devices are organized by location-level so one subscription applies to all devices at one location.</p>
             <figure>
-              <div class="placeholder">Image: before / after, or explorations vs. final<br>16:10, wide</div>
-              <figcaption>Early explorations on the left, shipped design on the right.</figcaption>
+              <div class="placeholder">Image: where the subscription lives in the app<br>16:8</div>
             </figure>
 
-            <h3>Decision two: a short, specific title</h3>
-            <p>Mention how you tested it (prototype, A/B test, usability sessions) and what changed as a result.</p>
+            <h3>New users</h3>
             <figure>
-              <div class="placeholder">Image: final screens or a short prototype video<br>16:10</div>
-              <figcaption>Final flow as shipped.</figcaption>
+              <div class="placeholder">Image: flow for new users<br>16:8</div>
+            </figure>
+
+            <h3>Existing users</h3>
+            <figure>
+              <div class="placeholder">Image: flow for existing users<br>16:8</div>
             </figure>
           </section>
 
-          <section id="outcome">
-            <h2><small>04 · Outcome</small>What changed</h2>
-            <p>Restate the results from the top with a little context: how you measured them and over what period. Add qualitative wins too, like support tickets, team adoption or quotes from stakeholders.</p>
+          <section id="shipped">
+            <h2><small>07 · What was shipped</small>Finally removing the user portal</h2>
+            <p>Users can now access their subscription directly in the app and see their status. Devices are organized by location-level so one subscription applies to all devices at one location.</p>
+            <figure>
+              <div class="placeholder">Image: shipped screens<br>16:8</div>
+            </figure>
           </section>
 
           <section id="reflection">
-            <h2><small>05 · Reflection</small>What I'd do differently</h2>
-            <p>One or two honest sentences about what you learned or would change. This shows maturity and is often the part interviewers ask about.</p>
+            <h2><small>08 · Reflection</small>What I learned</h2>
+            <h3>A simple flow turned into something more complex</h3>
+            <p>Step 1: Go to the app + Step 2: Click subscribe. That’s how easy it should be for the user. What that means for me is navigating the complexities under the hood so the experience stays that simple.</p>
+            <h3>Working around technical constraints</h3>
+            <p>Integrating with Stripe’s API meant working under the constraints they have for their platform. It might not look or feel the best but maintaining the core functionality for the user is the main priority.</p>
           </section>
         </article>
       </div>
@@ -130,13 +188,14 @@
   </main>
 
   <section class="contact container" id="contact">
-    <p class="eyebrow">Contact</p>
-    <h2 class="display">Let's make something <em>good</em>.</h2>
-    <a class="email" href="mailto:you@example.com">you@example.com</a>
-    <ul class="socials">
-      <li><a href="https://www.linkedin.com/in/yourname">LinkedIn</a></li>
-      <li><a href="../assets/resume.pdf">Résumé (PDF)</a></li>
-    </ul>
+    <div class="contact-inner">
+      <h2 class="display">Let's make something <em>good</em>.</h2>
+      <div class="btn-row">
+        <a class="btn btn--icon" href="mailto:you@example.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a>
+        <a class="btn btn--ghost btn--icon" href="https://www.linkedin.com/in/yourname" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+        <a class="btn btn--ghost btn--icon" href="../assets/resume.pdf" aria-label="Résumé (PDF)" title="Résumé (PDF)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></a>
+      </div>
+    </div>
   </section>
 
   <footer class="site-footer">

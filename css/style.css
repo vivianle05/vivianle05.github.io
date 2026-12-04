@@ -213,12 +213,18 @@ p { margin: 0 0 1em; }
 /* ---------- Contact / footer ---------- */
 
 .contact { padding-block: clamp(72px, 10vw, 128px) 48px; border-top: 1px solid var(--line); }
-.contact h2 { font-size: clamp(2.5rem, 6vw, 4.5rem); margin-bottom: 24px; }
-.contact .email { font-size: clamp(1.25rem, 2.4vw, 1.75rem); }
+.contact h2 { font-size: clamp(2.5rem, 6vw, 4.5rem); margin-bottom: 32px; }
+/* Round icon buttons under the heading: Email, LinkedIn, Résumé */
+/* Heading + icons share one block as wide as the heading; icons sit centred under it */
+.contact-inner { display: flex; flex-direction: column; align-items: center; width: fit-content; max-width: 100%; }
+.contact-inner h2 { align-self: stretch; }
+.btn.btn--icon { width: 52px; height: 52px; padding: 0; justify-content: center; }
+.btn--icon svg { width: 22px; height: 22px; flex: none; }
 
-.socials { display: flex; flex-wrap: wrap; gap: 24px; list-style: none; padding: 0; margin: 40px 0 0; }
-.socials a { color: var(--muted); text-decoration: none; }
-.socials a:hover { color: var(--ink); }
+/* Case-study pages: line the contact section up with the content column */
+.cs-page .contact > * {
+  margin-left: calc((100% + var(--gap)) / var(--cols) * var(--text-start));
+}
 
 .site-footer { padding: 24px 0 40px; color: var(--muted); font-size: 0.875rem; }
 .site-footer .container { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -247,11 +253,11 @@ p { margin: 0 0 1em; }
   --cols: 12; --gap: 18px;
   --text-start: 3; --text-span: 6;
   --wide-start: 3; --wide-span: 6;
-  /* Cover: starts with the content, 9 columns wide (about 1.5x the content
-     width), running to the right page padding */
-  --cover-start: 3; --cover-span: 9;
+  /* Cover: columns 3–10, so it extends one column past the content on
+     each side (centred, about 1.35x the content width) */
+  --cover-start: 2; --cover-span: 8;
 }
-@media (max-width: 1279px) {
+@media (max-width: 1100px) {
   .cs-page { --cols: 8; --gap: 16px; --text-start: 1; --text-span: 6; --wide-start: 1; --wide-span: 6; --cover-start: 0; --cover-span: 8; }
 }
 @media (max-width: 640px) {
@@ -278,6 +284,8 @@ p { margin: 0 0 1em; }
 .cs-main { position: relative; padding-top: 64px; }
 .cs-side {
   position: absolute; top: 64px; bottom: 0; left: var(--gutter); z-index: 1;
+  /* keeps the sticky menu clear of the contact section at the very bottom */
+  padding-bottom: 64px;
   /* columns 1–2 of the grid (100% here includes the page padding) */
   width: calc((100% - 2 * var(--gutter) + var(--gap)) / var(--cols) * 2 - var(--gap));
 }
@@ -334,6 +342,7 @@ p { margin: 0 0 1em; }
 .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
 .stat b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 3rem; line-height: 1; margin-bottom: 8px; }
 .stat span { color: var(--muted); font-size: 0.9375rem; }
+.stats--2 { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 700px) { .stats { grid-template-columns: 1fr; } }
 
 /* Section menu (lives in the left column with the breadcrumb) */
