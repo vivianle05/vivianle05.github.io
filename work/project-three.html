@@ -16,36 +16,38 @@
 <body class="cs-page">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <nav class="nav container" aria-label="Main">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="../index.html#work"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10H5M9 6l-4 4 4 4"/></svg>Work</a>
-        <span class="sep" aria-hidden="true">/</span>
-        <span aria-current="page">Making scheduling effortless for clinics</span>
-      </nav>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="../index.html#work" aria-current="page">Work</a></li>
-        <li><a href="../about.html">About</a></li>
-        <li><a href="../assets/resume.pdf">Résumé</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
-
   <!--
     CASE STUDY TEMPLATE
     The grey text in each section explains what to write there. Replace it with your own.
     Images: replace a <div class="placeholder">…</div> with
-      <img src="../assets/images/your-image.jpg" alt="What the image shows" style="border-radius: 16px">
+      <img src="../assets/images/your-image.jpg" alt="What the image shows">
   -->
 
-  <main id="main">
+  <main id="main" class="cs-main container">
+    <!-- Left column: breadcrumb + section menu (sticks while scrolling) -->
+    <aside class="cs-side">
+      <div class="cs-side-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html#work"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10H5M9 6l-4 4 4 4"/></svg>Work</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <span aria-current="page">Making scheduling effortless for clinics</span>
+        </nav>
+        <nav class="toc" aria-label="Sections">
+          <ol>
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#decisions">Key decisions</a></li>
+            <li><a href="#outcome">Outcome</a></li>
+            <li><a href="#reflection">Reflection</a></li>
+          </ol>
+        </nav>
+      </div>
+    </aside>
 
-    <!-- Cover image: full width, edge to edge. To use your own, replace the inner
-         <div class="mock">…</div> with <img src="../assets/images/cover.jpg" alt="Describe it"> -->
-    <div class="thumb cover thumb--3"><div class="mock"><i></i><i></i><i></i><i></i></div></div>
-    <section class="cs-hero container">
+    <!-- Cover image: same width as the other images. To use your own, replace the inner
+         <div class="mock">…</div> (16:9) with <img src="../assets/images/cover.jpg" alt="Describe it"> -->
+    <div class="thumb cover cs-wide thumb--3"><div class="mock"><i></i><i></i><i></i><i></i></div></div>
+    <section class="cs-hero">
       <div class="cs-text">
         <p class="eyebrow">Company Name · B2B SaaS · 2024</p>
         <h1 class="display">Making scheduling effortless for clinics</h1>
@@ -53,7 +55,6 @@
       </div>
     </section>
 
-    <div class="container">
       <dl class="meta cs-text">
         <div><dt>Role</dt><dd>Lead Product Designer</dd></div>
         <div><dt>Team</dt><dd>1 PM, 4 engineers, 1 researcher</dd></div>
@@ -69,16 +70,6 @@
       </div>
 
       <div class="cs-layout">
-        <nav class="toc" aria-label="Sections">
-          <ol>
-            <li><a href="#problem">Problem</a></li>
-            <li><a href="#research">Research</a></li>
-            <li><a href="#decisions">Key decisions</a></li>
-            <li><a href="#outcome">Outcome</a></li>
-            <li><a href="#reflection">Reflection</a></li>
-          </ol>
-        </nav>
-
         <article class="prose">
           <section id="problem">
             <h2><small>01 · Problem</small>What was broken, and for whom?</h2>
@@ -136,7 +127,6 @@
         <p class="eyebrow">Next project</p>
         <strong>A calmer reading app →</strong>
       </a>
-    </div>
   </main>
 
   <section class="contact container" id="contact">
