@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — Your Name</title>
+  <meta name="description" content="About Your Name, product designer.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="logo" href="index.html">Your Name</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+        <li><a href="assets/resume.pdf">Résumé</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero container">
+      <div class="about-grid">
+        <!-- Replace with: <div class="portrait"><img src="assets/images/portrait.jpg" alt="Your Name"></div> -->
+        <div class="portrait placeholder">Your photo<br>assets/images/portrait.jpg · 4:5</div>
+
+        <div>
+          <p class="eyebrow">About</p>
+          <h1 class="display" style="font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 28px;">Hi, I'm Your Name.</h1>
+          <p class="lead">I'm a product designer who likes untangling messy problems until they feel obvious. I've spent 6 years designing for fintech, healthcare and developer tools.</p>
+          <p>Write 2–3 short paragraphs here. Cover how you got into design, what kind of problems you're best at, and how you like to work with engineers and PMs. Keep it human; one personal detail goes a long way.</p>
+          <p>Outside of work, I'm usually … (a hobby, a city, something memorable).</p>
+          <div class="btn-row" style="margin-top: 32px;">
+            <a class="btn" href="assets/resume.pdf">Download résumé</a>
+            <a class="btn btn--ghost" href="mailto:you@example.com">Email me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container reveal">
+      <div class="section-head"><h2>How I work</h2></div>
+      <div class="principles">
+        <div>
+          <h3>Start with the problem</h3>
+          <p>I spend time with users and data before pixels, so we're solving the right thing.</p>
+        </div>
+        <div>
+          <h3>Design in systems</h3>
+          <p>Every screen is part of something bigger. I build patterns teams can reuse.</p>
+        </div>
+        <div>
+          <h3>Ship, then sharpen</h3>
+          <p>I work closely with engineering to get real feedback early and keep improving.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container reveal">
+      <div class="section-head"><h2>Experience</h2></div>
+      <ul class="rows">
+        <li><strong>Company Name</strong><span>Senior Product Designer</span><span>2024 – Now</span></li>
+        <li><strong>Company Name</strong><span>Product Designer</span><span>2021 – 2024</span></li>
+        <li><strong>Company Name</strong><span>UX Designer</span><span>2019 – 2021</span></li>
+        <li><strong>University Name</strong><span>B.A. Design</span><span>2019</span></li>
+      </ul>
+    </section>
+
+    <section class="section container reveal">
+      <div class="section-head"><h2>Toolkit</h2></div>
+      <ul class="tags">
+        <li>Figma</li><li>Framer</li><li>Prototyping</li><li>User research</li><li>Usability testing</li>
+        <li>Design systems</li><li>HTML &amp; CSS</li><li>Workshop facilitation</li>
+      </ul>
+    </section>
+  </main>
+
+  <section class="contact container" id="contact">
+    <p class="eyebrow">Contact</p>
+    <h2 class="display">Let's make something <em>good</em>.</h2>
+    <a class="email" href="mailto:you@example.com">you@example.com</a>
+    <ul class="socials">
+      <li><a href="https://www.linkedin.com/in/yourname">LinkedIn</a></li>
+      <li><a href="https://read.cv/yourname">Read.cv</a></li>
+      <li><a href="https://dribbble.com/yourname">Dribbble</a></li>
+    </ul>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© <span data-year>2026</span> Your Name</span>
+      <span>Designed and built by hand. Hosted on GitHub Pages.</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
