@@ -21,9 +21,11 @@
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --radius: 16px;
-  --max: 1160px;
-  --gutter: clamp(20px, 4vw, 40px);
+  --max: 1440px;
+  --gutter: 24px; /* outer page padding: 24px on large screens, 16px below 1280px */
 }
+
+@media (max-width: 1279px) { :root { --gutter: 16px; } }
 
 @media (prefers-color-scheme: dark) {
   :root {
@@ -235,16 +237,69 @@ p { margin: 0 0 1em; }
 
 /* ---------- Case study ---------- */
 
-.cs-hero { padding-block: clamp(48px, 8vw, 96px) 40px; }
-.back { display: inline-block; color: var(--muted); text-decoration: none; font-size: 0.9375rem; margin-bottom: 40px; }
+/* Column grid for case-study pages. Text, images and metrics all share
+   one content column.
+   Large screens (1280px+): 12 columns, 18px gaps. Content in columns 4–9,
+   section menu in columns 1–2.
+   Below 1280px: 8 columns, 16px gaps; content in columns 2–7.
+   Phones: everything full width. */
+.cs-page {
+  --cols: 12; --gap: 18px;
+  --text-start: 3; --text-span: 6;
+  --wide-start: 3; --wide-span: 6;
+}
+@media (max-width: 1279px) {
+  .cs-page { --cols: 8; --gap: 16px; --text-start: 1; --text-span: 6; --wide-start: 1; --wide-span: 6; }
+}
+@media (max-width: 640px) {
+  .cs-page { --wide-start: 0; --wide-span: 8; }
+}
+@media (max-width: 640px) {
+  .cs-page { --text-start: 0; --text-span: 8; }
+}
+.cs-page .container { max-width: none; }
+
+/* Each column is (100% + gap) / cols wide, including its gap */
+.cs-page .cs-text,
+.prose section > :not(figure) {
+  margin-left: calc((100% + var(--gap)) / var(--cols) * var(--text-start));
+  width: calc((100% + var(--gap)) / var(--cols) * var(--text-span) - var(--gap));
+}
+.cs-page .cs-wide,
+.prose figure {
+  margin-left: calc((100% + var(--gap)) / var(--cols) * var(--wide-start));
+  width: calc((100% + var(--gap)) / var(--cols) * var(--wide-span) - var(--gap));
+}
+
+.cs-hero { padding-block: 40px; }
+
+/* "← Work / Project name" breadcrumb, top left of work pages */
+.breadcrumb {
+  display: flex; align-items: center; gap: 6px; min-width: 0;
+  font-size: 15px; line-height: 1.5;
+  color: color-mix(in srgb, var(--ink) 40%, transparent);
+}
+.breadcrumb a { display: inline-flex; align-items: center; gap: 2px; color: inherit; text-decoration: none; flex: none; }
+.breadcrumb a:hover { color: var(--ink); }
+.breadcrumb svg { width: 20px; height: 20px; margin-left: -4px; flex: none; }
+.breadcrumb .sep { color: color-mix(in srgb, var(--ink) 25%, transparent); }
+.breadcrumb [aria-current] { color: var(--ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs-page .nav { gap: 24px; }
+
 .cs-hero h1 { font-size: clamp(2.5rem, 6vw, 4.75rem); max-width: 18ch; margin-bottom: 24px; }
 
-.cover { aspect-ratio: 16 / 9; margin-bottom: 0; }
-.cover .mock { left: 20%; right: 20%; top: 14%; }
+/* Full-width cover image at the top of each case study.
+   Height scales with the window but never takes over the whole screen. */
+.cover {
+  width: 100%; aspect-ratio: auto; height: clamp(260px, 52vw, 72vh);
+  border-radius: 0; margin: 0;
+}
+.cover .mock { left: 24%; right: 24%; top: 16%; }
+@media (max-width: 680px) { .cover .mock { left: 12%; right: 12%; } }
 
 .meta {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
-  padding: 32px 0; border-bottom: 1px solid var(--line); margin-bottom: 56px;
+  padding: 32px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 56px;
 }
 .meta dt { font-size: 0.8125rem; color: var(--muted); margin-bottom: 4px; }
 .meta dd { margin: 0; }
@@ -256,16 +311,21 @@ p { margin: 0 0 1em; }
 .stat span { color: var(--muted); font-size: 0.9375rem; }
 @media (max-width: 700px) { .stats { grid-template-columns: 1fr; } }
 
-.cs-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 64px; align-items: start; }
-@media (max-width: 900px) { .cs-layout { grid-template-columns: 1fr; } .toc { display: none; } }
+/* Section menu: columns 1–2 at the far left, sticks while you scroll */
+.cs-layout { position: relative; }
+.toc {
+  position: absolute; top: 0; bottom: 0; left: 0; z-index: 1;
+  width: calc((100% + var(--gap)) / var(--cols) * 2 - var(--gap));
+}
+.toc ol { position: sticky; top: 100px; }
+@media (max-width: 1279px) { .toc { display: none; } }
 
-.toc { position: sticky; top: 100px; }
-.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 0.9375rem; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-size: 15px; }
 .toc a { color: var(--muted); text-decoration: none; }
 .toc a:hover,
 .toc a.is-active { color: var(--ink); }
 
-.prose { max-width: 680px; }
+.prose figure .placeholder { aspect-ratio: 16 / 8; }
 .prose section { margin-bottom: 72px; scroll-margin-top: 96px; }
 .prose h2 { font-family: var(--font-display); font-size: clamp(1.875rem, 3.4vw, 2.5rem); line-height: 1.15; margin-bottom: 20px; }
 .prose h2 small { display: block; font-family: var(--font-body); font-size: 0.8125rem; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; }
@@ -281,8 +341,6 @@ p { margin: 0 0 1em; }
 
 figure { margin: 40px 0; }
 figcaption { color: var(--muted); font-size: 0.875rem; margin-top: 12px; }
-.figure-wide { margin-right: calc(-1 * min(200px, 15vw)); }
-@media (max-width: 900px) { .figure-wide { margin-right: 0; } }
 
 .placeholder {
   aspect-ratio: 16 / 10; border-radius: var(--radius);

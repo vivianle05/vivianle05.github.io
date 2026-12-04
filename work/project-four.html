@@ -13,12 +13,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
+<body class="cs-page">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header">
     <nav class="nav container" aria-label="Main">
-      <a class="logo" href="../index.html">Your Name</a>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html#work"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 10H5M9 6l-4 4 4 4"/></svg>Work</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span aria-current="page">A calmer reading app</span>
+      </nav>
       <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links">Menu</button>
       <ul class="nav-links" id="nav-links">
         <li><a href="../index.html#work" aria-current="page">Work</a></li>
@@ -37,17 +41,20 @@
   -->
 
   <main id="main">
+
+    <!-- Cover image: full width, edge to edge. To use your own, replace the inner
+         <div class="mock">…</div> with <img src="../assets/images/cover.jpg" alt="Describe it"> -->
+    <div class="thumb cover thumb--4"><div class="mock"><i></i><i></i><i></i><i></i></div></div>
     <section class="cs-hero container">
-      <a class="back" href="../index.html#work">← All work</a>
-      <p class="eyebrow">Side project · Concept · 2023</p>
-      <h1 class="display">A calmer reading app</h1>
-      <p class="lead">A side project exploring how reading apps can respect attention instead of competing for it.</p>
+      <div class="cs-text">
+        <p class="eyebrow">Side project · Concept · 2023</p>
+        <h1 class="display">A calmer reading app</h1>
+        <p class="lead">A side project exploring how reading apps can respect attention instead of competing for it.</p>
+      </div>
     </section>
 
     <div class="container">
-      <div class="thumb cover thumb--4"><div class="mock"><i></i><i></i><i></i><i></i></div></div>
-
-      <dl class="meta">
+      <dl class="meta cs-text">
         <div><dt>Role</dt><dd>Lead Product Designer</dd></div>
         <div><dt>Team</dt><dd>1 PM, 4 engineers, 1 researcher</dd></div>
         <div><dt>Timeline</dt><dd>4 months, shipped 2023</dd></div>
@@ -55,7 +62,7 @@
       </dl>
 
       <!-- Lead with results. Recruiters often read only this part. -->
-      <div class="stats reveal">
+      <div class="stats cs-text reveal">
         <div class="stat"><b>−48%</b><span>Drop-off during signup (replace with your result)</span></div>
         <div class="stat"><b>4 min</b><span>Median time to complete, down from 11</span></div>
         <div class="stat"><b>+22%</b><span>Users active after 30 days</span></div>
@@ -100,7 +107,7 @@
 
             <h3>Decision one: a short, specific title</h3>
             <p>Explain the trade-off. Show the before and after, or the explored options next to the final one.</p>
-            <figure class="figure-wide">
+            <figure>
               <div class="placeholder">Image: before / after, or explorations vs. final<br>16:10, wide</div>
               <figcaption>Early explorations on the left, shipped design on the right.</figcaption>
             </figure>
@@ -125,7 +132,7 @@
         </article>
       </div>
 
-      <a class="next" href="project-one.html">
+      <a class="next cs-text" href="project-one.html">
         <p class="eyebrow">Next project</p>
         <strong>Rebuilding onboarding for a fintech app →</strong>
       </a>
